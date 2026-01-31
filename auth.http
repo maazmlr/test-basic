@@ -1,0 +1,97 @@
+
+@access_token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InRlc3RAZXhhbXBsZS5jb20iLCJzdWIiOjEsImlhdCI6MTc2OTg3MTEwMywiZXhwIjoxNzY5ODc0NzAzfQ.Cf56_xWvY75VHoPked98QZ7BpEn4LVTMLueHcLHsfIM
+
+### Register a new user
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "name": "Test User",
+  "password": "password123"
+}
+
+### Login
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "password123"
+}
+
+### Get profile (requires Bearer token)
+GET http://localhost:3000/auth/profile
+Authorization: Bearer {{access_token}}
+
+### List Users (requires auth) — fetch users to share with
+GET http://localhost:3000/auth/users
+Authorization: Bearer {{access_token}}
+
+### Logout (requires Bearer token)
+POST http://localhost:3000/auth/logout
+Authorization: Bearer {{access_token}}
+
+### Create Task List
+POST http://localhost:3000/tasks/lists
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "title": "My First Task List"
+}
+
+### Get Task Lists
+GET http://localhost:3000/tasks/lists
+Authorization: Bearer {{access_token}}
+
+### Share Task List (owner only) — share by email and set permission (`view` or `edit`)
+POST http://localhost:3000/tasks/lists/1/share
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "email": "userb@example.com",
+  "permission": "view"
+}
+
+### Unshare Task List (owner only) — remove by user id
+DELETE http://localhost:3000/tasks/lists/1/share/2
+Authorization: Bearer {{access_token}}
+
+### List Shares
+GET http://localhost:3000/tasks/lists/1/shares
+Authorization: Bearer {{access_token}}
+
+### Create Task
+POST http://localhost:3000/tasks/lists/1/tasks
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "title": "My First Task",
+  "description": "This is a test task",
+  "status": "pending"
+}
+
+### Update Task
+PUT http://localhost:3000/tasks/1
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "status": "completed"
+}
+
+### Mark Task Complete
+PUT http://localhost:3000/tasks/1/complete
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "complete": true
+}
+
+### Get Tasks For List
+GET http://localhost:3000/tasks/lists/1/tasks
+Authorization: Bearer {{access_token}}
